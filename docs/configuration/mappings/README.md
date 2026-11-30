@@ -24,7 +24,6 @@ Smart mappings are available in KONNEKT 3.0.0 or newer, on Windows only. 3.0.0 i
 | SharePoint folder as target | No | No | Yes |
 | Several sites in one drive | No | No | Yes |
 | Sites selected by name pattern | Yes, with a KQL query | No | Yes, with a regular expression or a KQL query |
-| Drive letters | OneDrive only | Yes, per entry | Yes, per drive |
 | File server shares and local folders | No | No | Yes |
 | Policy | Sharepoint Sites Query, Sharepoint Sites Autodiscovery | Sharepoint Sites | Smart Mappings |
 | Format | KQL query | One line per entry | YAML |
