@@ -14,3 +14,7 @@ This section covers everything end users need to know about working with KONNEKT
 [preferences-menu.md](preferences-menu.md)
 {% endcontent-ref %}
 
+{% content-ref url="more-settings.md" %}
+[more-settings.md](more-settings.md)
+{% endcontent-ref %}
+

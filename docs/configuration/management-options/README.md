@@ -16,9 +16,21 @@ KONNEKT is configured through one ADMX template that works the same in Group Pol
 
 ## ADMX / ADML files
 
-You can download the ADMX / ADML files here:
+Download the files for the KONNEKT version on your clients.
+
+KONNEKT 2.12:
 
 {% file src="../../.gitbook/assets/KONNEKT-ADMX-ADML-2-12-0-0.zip" %}
+
+KONNEKT 3.0.0.812:
+
+{% hint style="info" %}
+Available in KONNEKT 3.0.0 or newer. 3.0.0 is currently a public beta.
+{% endhint %}
+
+{% file src="../../.gitbook/assets/KONNEKT-ADMX-ADML-3-0-0-812.zip" %}
+
+The 3.0 template adds the **Smart Mappings** policy in the category **Testing**. It no longer contains **Enhanced OAuth** and **Add all SharePoint libraries**, because KONNEKT 3.0 always uses both.
 
 ## Where KONNEKT reads settings
 
@@ -40,9 +52,10 @@ Settings marked **Registry** have no ADMX policy. Set them with a script or with
 | Mappings | SharePoint Sites | `SharepointSites` | Not set | ADMX | [Managed mappings](../mappings/managed-mappings.md) |
 | Mappings | SharePoint Sites Query | `SharepointSiteQuery` | See Auto mapping | ADMX | [Auto mapping](../mappings/auto-mapping.md) |
 | Mappings | SharePoint Sites Autodiscovery | `O365SharepointUsage` | 1 | ADMX | [Auto mapping](../mappings/auto-mapping.md) |
-| Mappings | Add all SharePoint libraries | `AddAllSharepointLibraries` | 0 | ADMX | [Additional document libraries](../mappings/add-a-document-library.md) |
-| Mappings | Connect drive | `ConnectDrivePolicy`, `ConnectDrive` | `H:` | ADMX | [Assign drive letters](../mappings/assign-drive-letters.md) |
-| Mappings | Multi-Geo | `SharepointMultiGeo` | Not set | Registry | [Multi-Geo](../mappings/multi-geo.md) |
+| Mappings | Add all SharePoint libraries | `AddAllSharepointLibraries` | 0 (always on in 3.0) | ADMX 2.x | [Auto mapping](../mappings/auto-mapping.md#map-all-document-libraries) |
+| Mappings | Smart Mappings | `ReparseVolumes`, `ReparseVolumeDefinitions` | Not set | ADMX 3.0 | [Smart mappings](../mappings/smart-mappings.md) |
+| Mappings | Connect drive | `ConnectDrivePolicy`, `ConnectDrive` | `H:` | ADMX | [Managed mappings](../mappings/managed-mappings.md#drive-letters) |
+| Mappings | Multi-Geo | `SharepointMultiGeo` | Not set | Registry | [Multi-Geo](../../troubleshooting/multi-geo.md) |
 | Office and files | Co-Authoring | `EnableCoAuthoring` | 1 | ADMX | [Office365 Co-Authoring](../system-settings/office365-co-authoring.md) |
 | Office and files | Offline Attribute | `EnableOfflineAttribute` | 1 | ADMX | [Offline attribute](../system-settings/offline-attribute.md) |
 | Office and files | Offline Attribute Filter | `OfflineAttributeFilter` | `pdf` | ADMX | [Offline attribute](../system-settings/offline-attribute.md) |

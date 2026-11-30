@@ -2,3 +2,8 @@ root: ./docs/
 
 structure:
   readme: README.md
+
+redirects:
+  configuration/mappings/add-a-document-library: usage/add-a-document-library.md
+  configuration/mappings/assign-drive-letters: configuration/mappings/managed-mappings.md
+  configuration/mappings/multi-geo: troubleshooting/multi-geo.md
