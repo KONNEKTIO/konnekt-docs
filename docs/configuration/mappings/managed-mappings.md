@@ -21,19 +21,15 @@ To add mappings, go to the policy and click on **Show...**
 {% hint style="info" %}
 Using this policy for drive-letter mapping will always map the default document library as root.
 
-To map all libraries of one site you need to map the site and enable the policy [AddAllSharePointLibraries](auto-mapping.md#map-all-document-libraries)
+To map all libraries of one site you need to map the site and enable the policy [AddAllSharePointLibraries](auto-mapping.md#map-all-document-libraries). KONNEKT 3.0 always maps all libraries.
 
 If you specify a library in the URL, only this library will be directly mapped.&#x20;
 
-This policy does not support folder mapping, for folder mapping please use **net use**  as described [here](assign-drive-letters.md#assign-drive-letters-to-other-folders-using-net-use).
-
-We have a feature-request in the backlog to improve the flexibility of mappings in a future version of KONNEKT.
+This policy does not support folder mapping. To map a folder, use [Smart mappings](smart-mappings.md) (KONNEKT 3.0) or **net use** as described in [Assign drive letters to other folders](#assign-drive-letters-to-other-folders-using-net-use).
 {% endhint %}
 
 {% hint style="warning" %}
 SharePoint **Subsites** are **currently not supported** with KONNEKT Managed Mappings. Please use Auto Mapping to use Subsites with KONNEKT, instead.
-
-We have a feature-request in the backlog to improve the flexibility of mappings in a future version of KONNEKT.
 
 Please also note [Microsoft's recommendations regarding subsites](https://learn.microsoft.com/en-us/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-limits#subsites), as subsites have limited scalability and can cause performance issues.
 {% endhint %}
@@ -119,6 +115,86 @@ https://mytenant.sharepoint.com/sites/mysite/Shared%20Documents|MySite Docs|||TR
 ```
 
 This will add the "shared documents" library of the site "mysite". The Drive will be labeled "MySite Docs". It will be added as KONNEKT favorite.
+
+## Drive letters
+
+KONNEKT connects drive letters in four ways:
+
+| Content | How to assign the letter |
+|---|---|
+| The user's OneDrive | The **Connect drive** policy, see [Drive letter for OneDrive](#drive-letter-for-onedrive). Default `H:` |
+| A SharePoint site or document library | The `<DriveLetter>` field of a Managed mapping, see [Policy definition](#policy-definition) |
+| A Smart mappings drive | The `drive-letter` key, see [Smart mappings](smart-mappings.md#drive-keys) |
+| Any other KONNEKT folder | `net use`, see [Assign drive letters to other folders](#assign-drive-letters-to-other-folders-using-net-use) |
+
+### Drive letter for OneDrive
+
+KONNEKT connects the user's OneDrive to `H:` by default. Without a policy, users can change the letter in the Preferences menu, see [Change your OneDrive drive letter](../../usage/change-onedrive-drive-letter.md). With the **Connect drive** policy you set the letter for everyone and lock the setting.
+
+{% hint style="info" %}
+After applying the policy, restarting the machine is required.
+{% endhint %}
+
+#### KONNEKT 2.6.0 and newer
+
+| Policy setting | Value | Behavior |
+|---|---|---|
+| Not configured | N/A | KONNEKT connects OneDrive to `H:`. The user can change the letter in the Preferences menu |
+| Disabled | N/A | KONNEKT connects OneDrive to no drive letter. The user can't change the setting |
+| Enabled | `<drive-letter>:`, for example `H:` | KONNEKT connects OneDrive to the configured letter. The user can't change the setting |
+
+#### KONNEKT older than 2.6.0
+
+| Policy setting | Value | Behavior |
+|---|---|---|
+| Not configured | N/A | KONNEKT connects OneDrive to `H:`. The user can change the letter in the Preferences menu |
+| Disabled | N/A | KONNEKT still connects the default letter. To connect no letter, enable the policy and set **Drive** under **Options** to **Disabled**. The user can't change the setting |
+| Enabled | `Disabled` | KONNEKT connects OneDrive to no drive letter. The user can't change the setting |
+| Enabled | `<drive-letter>:`, for example `H:` | KONNEKT connects OneDrive to the configured letter. The user can't change the setting |
+
+#### Registry values
+
+**Path:** `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\GlueckKanja\Konnekt`
+
+* **Value name:** `ConnectDrivePolicy`
+* **Value type:** `REG_DWORD`
+* **Valid values:** 1 = assign the letter in `ConnectDrive`, 2 = no drive letter (requires KONNEKT 2.6.0 or newer)
+* **Default:** Not set
+
+The drive letter itself:
+
+* **Value name:** `ConnectDrive`
+* **Value type:** `REG_SZ`
+* **Valid values:** `F:` to `Z:`
+* **Default:** `H:`
+
+### Assign drive letters to other folders using "net use"
+
+{% hint style="warning" %}
+`net use` is a Windows command, not a KONNEKT mapping. We always recommend connecting drive letters with KONNEKT's mappings instead: [Managed mappings](#policy-definition) or [Smart mappings](smart-mappings.md).
+{% endhint %}
+
+To connect a drive letter to any KONNEKT folder, run `net use` as the user. Run the command prompt without admin rights to avoid connection errors for normal users.
+
+```
+net use <DRIVE-LETTER>: <KONNEKT-UNC-PATH> [/PERSISTENT:{YES | NO}]
+```
+
+To get the UNC path, open the folder in File Explorer and copy it from the address bar. Put the path in quotes if a folder name contains spaces:
+
+```
+net use P: "\\OneDrive-contoso\Project Site\Reports 2026" /PERSISTENT:YES
+```
+
+For all options, see [Microsoft's net use reference](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/gg651155(v=ws.11)), or run:
+
+```
+net use /?
+```
+
+![Command prompt running net use to connect a KONNEKT folder to a drive letter](../../.gitbook/assets/AssignDriveLetter.png)
+
+![File Explorer showing the KONNEKT folder as a network drive](<../../.gitbook/assets/2022-08-02 16_22_46-Window.png>)
 
 ## **There are several ways to apply the policy**
 

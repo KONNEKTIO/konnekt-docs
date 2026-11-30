@@ -68,7 +68,7 @@ Disable connect drive letter mapping
 
 **Note**
 
-Choose value from `F:` to `Z:` For more information about the policy, see [Assign drive letter](../../mappings/assign-drive-letters.md)
+Choose value from `F:` to `Z:` For more information about the policy, see [Drive letter for OneDrive](../../mappings/managed-mappings.md#drive-letter-for-onedrive)
 
 ## SharePoint site query
 
@@ -171,7 +171,7 @@ Device context:
 
 **Note**
 
-For more information about the policy, see [Multi-Geo](../../mappings/multi-geo.md)
+For more information about the policy, see [Multi-Geo](../../../troubleshooting/multi-geo.md)
 
 ## Sharepoint Sites
 

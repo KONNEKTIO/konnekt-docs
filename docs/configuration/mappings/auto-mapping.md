@@ -219,7 +219,11 @@ We recommend using our [ADMX template](../management-options/settings-via-gpo.md
 
 ### Map all document libraries
 
-You can find this setting in the preferences menu:
+{% hint style="warning" %}
+KONNEKT 3.0.0 or newer always maps all document libraries and adds a library level under each site. The 3.0 ADMX no longer contains the policy, and Preferences no longer shows the setting. 3.0.0 is currently a public beta.
+{% endhint %}
+
+In KONNEKT 2.x, you can find this setting in the preferences menu:
 
 ![](<../../.gitbook/assets/2022-08-02 16_26_54-Window.png>)
 

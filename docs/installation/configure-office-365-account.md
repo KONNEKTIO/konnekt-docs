@@ -26,7 +26,7 @@ After the successful setup of the Office 365 account, KONNEKT will start to sear
 
 ![](<../.gitbook/assets/2022-08-02 15_24_34-Window.png>)
 
-If needed, libraries can be mapped to a specific driver letter (see [Assign drive letter to a KONNEKT folder](../configuration/mappings/assign-drive-letters.md)).
+If needed, libraries can be mapped to a specific driver letter (see [Drive letters](../configuration/mappings/managed-mappings.md#drive-letters)).
 
 ## Multi-Tenant Configuration
 

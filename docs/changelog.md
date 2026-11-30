@@ -204,7 +204,7 @@ Add:
 * [Policy to configure downloads directory](configuration/system-settings/download-directory.md) (792)
 * CoAuthoring support for additional file types including .xslb and office template files
 * [Ready for new Intune ADMX and ADML administrative templates import (public preview)](configuration/management-options/setting-for-intune-managed-devices/) (753)
-  * [New configuration & behavior for "Connect drive" policy](configuration/mappings/assign-drive-letters.md#konnekt-2.6.0-and-newer) (753)
+  * [New configuration & behavior for "Connect drive" policy](configuration/mappings/managed-mappings.md#konnekt-2.6.0-and-newer) (753)
 * New Policies (754)
   * [Skip Account Wizard](configuration/system-settings/configure-konnekt-for-a-subset-of-users.md)
   * [Open File Size Limitations](configuration/system-settings/open-file-size-limitations.md)
@@ -258,7 +258,7 @@ Fix: An invalid account token may cause issues (895)
   * Updated API handling
   * Support for [SharePoint Domain Name Change](https://learn.microsoft.com/en-us/sharepoint/change-your-sharepoint-domain-name) (765)
   * Support for Custom/Vanity SharePoint Domain Names (780)
-  * [Multi-Geo support ](configuration/mappings/multi-geo.md)is always active - no dedicated config needed anymore.
+  * [Multi-Geo support ](troubleshooting/multi-geo.md)is always active - no dedicated config needed anymore.
 * Fix
   * Unable to install MSI file located in Konnekt share (748)
   * Cannot access sites with names ending on a dot (761)
