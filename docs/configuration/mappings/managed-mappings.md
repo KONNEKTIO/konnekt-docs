@@ -170,7 +170,11 @@ The drive letter itself:
 
 ### Assign drive letters to other folders using "net use"
 
-To connect a drive letter to any KONNEKT folder, run `net use` as the user. Run the command prompt without admin rights, otherwise the drive isn't visible to the user.
+{% hint style="warning" %}
+`net use` is a Windows command, not a KONNEKT mapping. We always recommend connecting drive letters with KONNEKT's mappings instead: [Managed mappings](#policy-definition) or [Smart mappings](smart-mappings.md).
+{% endhint %}
+
+To connect a drive letter to any KONNEKT folder, run `net use` as the user. Run the command prompt without admin rights to avoid connection errors for normal users.
 
 ```
 net use <DRIVE-LETTER>: <KONNEKT-UNC-PATH> [/PERSISTENT:{YES | NO}]
