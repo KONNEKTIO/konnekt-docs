@@ -8,6 +8,27 @@ If you'd like to **stay up to date on the latest changes and news in the KONNEKT
 
 ## Versions
 
+### 3.0.0 Public beta (Published 2026-11-30)
+
+KONNEKT 3.0.0 is available as a public beta. Don't use it on production devices yet.
+
+Add:
+
+* [Smart mappings](configuration/mappings/smart-mappings.md): design your own drives with one policy. One definition combines SharePoint sites, libraries and folders into one drive letter. Windows only.
+* New [ADMX / ADML files 3.0.0.812](configuration/management-options/README.md#admx-adml-files) with the Smart mappings policy
+
+Breaking changes:
+
+* [Enhanced Authentication](configuration/system-settings/enhanced-authentication.md) is always on and can't be turned off. Before you upgrade from a version without Enhanced Authentication, grant [admin consent](installation/security/grant-admin-consent-in-enterprise-applications.md) for the new app registration. Users need to sign in again, and KONNEKT paths change from the initial domain to the default domain.
+* [Map all document libraries](configuration/mappings/auto-mapping.md#map-all-document-libraries) is always on. KONNEKT maps every document library of a site, so the paths get a library level under each site. The 3.0 ADMX no longer contains either policy.
+
+**Downloads**
+
+* [KONNEKT 3.0.0.812 Windows X64 64 Bit](https://trial.konnekt.io/releases/Konnekt-X64-3.0.0.812.Msi)
+* [KONNEKT 3.0.0.812 Windows X86 32 Bit](https://trial.konnekt.io/releases/Konnekt-X86-3.0.0.812.Msi)
+* [KONNEKT 3.0.0.812 Windows ARM 64 Bit](https://trial.konnekt.io/releases/Konnekt-Arm64-3.0.0.812.Msi)
+* [KONNEKT ADMX-ADML 3.0.0.812](configuration/management-options/README.md#admx-adml-files)
+
 ### 2.12.1 (Published 2026-07-15)
 
 Fix:&#x20;
